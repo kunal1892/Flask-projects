@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>About This App</h1>
+  <p>This is a simple <strong>Todo App</strong> built with Flask to demonstrate:</p>
+  <ul>
+    <li>Route handling (<code>GET</code> &amp; <code>POST</code>)</li>
+    <li>Jinja2 templating with template inheritance</li>
+    <li>Flash messages</li>
+    <li>Static files (CSS &amp; JS)</li>
+    <li>A bonus JSON API endpoint</li>
+  </ul>
+  <a href="{{ url_for('index') }}" class="btn btn-toggle">← Back to Tasks</a>
+</div>
+{% endblock %}

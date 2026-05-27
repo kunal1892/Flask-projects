@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Tasks{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>📝 My Task List</h1>
+
+  <!-- Add Task Form -->
+  <form action="{{ url_for('add_task') }}" method="POST" class="add-form">
+    <input
+      type="text"
+      name="title"
+      placeholder="Enter a new task…"
+      required
+      autocomplete="off"
+    />
+    <button type="submit">Add Task</button>
+  </form>
+
+  <!-- Stats -->
+  <div class="stats">
+    <span>Total: <strong>{{ tasks | length }}</strong></span>
+    <span>Done: <strong>{{ tasks | selectattr('done') | list | length }}</strong></span>
+    <span>Pending: <strong>{{ tasks | rejectattr('done') | list | length }}</strong></span>
+  </div>
+
+  <!-- Task List -->
+  {% if tasks %}
+  <ul class="task-list">
+    {% for task in tasks %}
+    <li class="task-item {% if task.done %}done{% endif %}">
+      <div class="task-info">
+        <span class="task-title">{{ task.title }}</span>
+        <span class="task-date">{{ task.created_at }}</span>
+      </div>
+      <div class="task-actions">
+        <a href="{{ url_for('toggle_task', task_id=task.id) }}" class="btn btn-toggle">
+          {{ "✅ Undo" if task.done else "☑ Done" }}
+        </a>
+        <a href="{{ url_for('delete_task', task_id=task.id) }}" class="btn btn-delete"
+           onclick="return confirm('Delete this task?')">🗑 Delete</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No tasks yet. Add one above!</p>
+  {% endif %}
+</div>
+{% endblock %}
